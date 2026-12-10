@@ -17,6 +17,40 @@ This project is a Laravel-based rebuild of my university graduation project.
 - **Admin Management:** Staff-created administrator accounts and user moderation.
 - **Multilingual Support:** English and Arabic interfaces with right-to-left (RTL) layout support.
 
+## Screenshots
+
+### 1. Homepage
+
+The landing page, showcasing the project identity and bilingual experience.
+
+![Eymar homepage in English](screenshots/Home-Page.png)
+
+![Eymar homepage in Arabic with RTL layout](screenshots/Home-Page-AR.png)
+
+### 2. Marketplace
+
+Product listings with search, categories, and filters.
+
+![Marketplace product listings](screenshots/Products.png)
+
+### 3. Companies & Service Providers
+
+Companies, contractors, and skilled professionals available on the platform.
+
+![Companies and service providers](<screenshots/Service Providers.png>)
+
+### 4. Product Details
+
+A single product page with image, price, seller information, and purchase options.
+
+![Product details page](screenshots/Product_Info.png)
+
+### 5. Admin Dashboard
+
+The staff administration area.
+
+![Admin dashboard](screenshots/Admin-Dashboard.png)
+
 ## Technologies
 
 - **Backend:** PHP 8.3+, Laravel 13
@@ -49,13 +83,15 @@ cd Eymar
 composer install
 ```
 
-Create the local environment file (PowerShell):
+Create the local environment file.
+
+**PowerShell:**
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-For macOS/Linux:
+**macOS / Linux:**
 
 ```bash
 cp .env.example .env
@@ -100,19 +136,31 @@ The above credentials are intended for a local XAMPP development environment onl
 php artisan migrate --seed
 ```
 
-### 5. Configure Public Storage
+### 5. Optional: Add Demo Data
+
+The project includes optional seeders that generate synthetic sample companies, customers, contractors, craftsmen, and products for local testing.
+
+Run the following command to populate the demo records:
+
+```bash
+php artisan db:seed --class=DemoDataSeeder
+```
+
+**Note:** Demo image assets are not included in this repository. The demo records can be generated separately, but the corresponding images need to be added locally to reproduce the complete visual demo.
+
+### 6. Configure Public Storage
 
 ```bash
 php artisan storage:link
 ```
 
-### 6. Build Frontend Assets
+### 7. Build Frontend Assets
 
 ```bash
 npm run build
 ```
 
-### 7. Start the Application
+### 8. Start the Application
 
 ```bash
 php artisan serve
@@ -120,9 +168,11 @@ php artisan serve
 
 The application will be available at:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
-### 8. Create a Staff Administrator
+### 9. Create a Staff Administrator
 
 ```bash
 php artisan staff:create "Administrator" admin@example.com
@@ -152,7 +202,6 @@ npm run build
 
 ## Current Limitations
 
-- Checkout currently supports Cash on Delivery (COD) in Jordanian Dinars (JOD).
-- No online payment gateway is currently integrated.
+- Checkout currently supports Cash on Delivery (COD) in Jordanian Dinars (JOD). No online payment gateway is currently integrated.
 - The application does not store payment-card information.
 - Password reset emails require a properly configured Laravel mail transport.
