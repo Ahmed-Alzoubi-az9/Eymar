@@ -1,62 +1,30 @@
 # Eymar Marketplace
 
-A bilingual (English and Arabic) construction marketplace built with Laravel 13. Eymar connects customers with companies, contractors, and skilled professionals, allowing customers to publish project requests, receive and compare provider quotes, and purchase or rent construction materials, equipment, and machinery.
+Eymar is a bilingual (English and Arabic) construction marketplace built with Laravel 13. It connects customers with companies, contractors, and skilled professionals, allowing customers to publish project requests, receive quotations, and buy or rent construction materials, equipment, and machinery.
 
-This repository contains the Laravel 13 rebuild of Eymar, a university graduation project.
+This project is a Laravel-based rebuild of my university graduation project.
 
-## Key Features
+## Features
 
-### 1. User Accounts & Authentication
-- Customer and company registration.
-- Role-based authentication and login redirects.
-- Customers can activate or deactivate their contractor/craftsman profile without losing their buyer account.
-- Strong-password validation and email normalization.
-- Token-based password reset.
-- Administrator accounts are created by staff, not through public registration.
+- **User Accounts & Authentication:** Customer and company registration, role-based access, authentication, and password reset.
+- **User Profiles:** Customer and company profiles with image uploads and validated contact information.
+- **Contractor & Craftsman Profiles:** Customers can activate or deactivate their professional profiles without losing their buyer accounts.
+- **Projects & Quotations:** Customers can publish project requests, receive offers from service providers, and accept quotations.
+- **Product Marketplace:** Companies can list construction materials, equipment, and machinery for sale or rent.
+- **Product Management:** Searchable listings with category, price, stock, location, experience, and availability filters. New products require staff approval before publication.
+- **Purchases & Rentals:** Shopping carts, seller-grouped checkout orders, stock management, rental availability checks, and order tracking.
+- **Community:** Posts, comments, likes, and notifications.
+- **Admin Management:** Staff-created administrator accounts and user moderation.
+- **Multilingual Support:** English and Arabic interfaces with right-to-left (RTL) layout support.
 
-### 2. Profiles & User Management
-- Customer and company profiles.
-- Profile image uploads.
-- Validated contact information.
-- Role-specific account management and staff moderation.
+## Technologies
 
-### 3. Projects & Service Providers
-- Customers can publish construction project requests.
-- Companies and professionals can submit quotations.
-- Customers can review and accept provider quotes.
-
-### 4. Products & Marketplace
-- Company product catalogues for construction materials, equipment, and machinery.
-- Searchable product listings and category filters.
-- Price, stock, location, experience, and availability information.
-- Detailed product information covering usage, safety, manufacturing, and storage.
-- Daily rental rates for applicable equipment and machinery.
-- Staff review and approval before products become publicly available.
-
-### 5. Orders, Purchases & Rentals
-- Shopping carts for purchases and rentals.
-- Seller-grouped checkout orders.
-- Purchase stock management.
-- Rental date and availability validation.
-- Order status tracking.
-
-### 6. Community & Notifications
-- Community posts and comments.
-- Likes and notifications.
-- Staff account moderation.
-
-### 7. Localization
-- English and Arabic interfaces.
-- Right-to-left (RTL) layout support.
-
-## Technology Stack
-
-| Area | Technologies |
-|---|---|
-| Backend | PHP 8.3+, Laravel 13 |
-| Database | MySQL / MariaDB |
-| Frontend & Styling | Tailwind CSS 4, Vite 7, Node.js, npm |
-| Dependency Management | Composer |
+- **Backend:** PHP 8.3+, Laravel 13
+- **Database:** MySQL / MariaDB
+- **Frontend:** Blade, HTML, CSS, JavaScript
+- **CSS Framework:** Tailwind CSS 4 (utility classes used in parts of the interface)
+- **Build Tools:** Vite 7, Node.js, npm
+- **Dependency Management:** Composer
 
 ## Requirements
 
@@ -64,7 +32,7 @@ This repository contains the Laravel 13 rebuild of Eymar, a university graduatio
 - Composer.
 - Node.js 20.19+ or 22.12+.
 - MySQL or MariaDB.
-- PHP `pdo_mysql` extension.
+- PHP PDO MySQL extension.
 
 ## Installation & Setup
 
@@ -79,20 +47,41 @@ cd Eymar
 
 ```bash
 composer install
+```
+
+Create the local environment file (PowerShell):
+
+```powershell
+Copy-Item .env.example .env
+```
+
+For macOS/Linux:
+
+```bash
 cp .env.example .env
+```
+
+Generate the application key:
+
+```bash
 php artisan key:generate
+```
+
+Install frontend dependencies:
+
+```bash
 npm install
 ```
 
 ### 3. Configure the Database
 
-Create an empty MySQL database named:
+Create a MySQL database named:
 
 ```text
 eymar_marketplace
 ```
 
-Configure your database credentials in `.env`:
+Configure your database connection in `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -103,7 +92,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-The above credentials are intended for a local XAMPP development environment only. Use appropriate database credentials for your environment.
+The above credentials are intended for a local XAMPP development environment only. Adjust them according to your MySQL configuration.
 
 ### 4. Run Migrations & Seeders
 
@@ -131,9 +120,7 @@ php artisan serve
 
 The application will be available at:
 
-```text
-http://127.0.0.1:8000
-```
+`http://127.0.0.1:8000`
 
 ### 8. Create a Staff Administrator
 
@@ -141,7 +128,7 @@ http://127.0.0.1:8000
 php artisan staff:create "Administrator" admin@example.com
 ```
 
-The command prompts for the administrator password privately. Use a password containing at least 12 characters.
+The command prompts for the administrator password privately. The password must contain at least 12 characters.
 
 For frontend development with hot reload, run the following command in a separate terminal:
 
@@ -169,7 +156,3 @@ npm run build
 - No online payment gateway is currently integrated.
 - The application does not store payment-card information.
 - Password reset emails require a properly configured Laravel mail transport.
-
-## Project Notes
-
-Eymar is a Laravel-based rebuild of my university graduation project, developed to improve and expand the original application using a structured web application architecture.
