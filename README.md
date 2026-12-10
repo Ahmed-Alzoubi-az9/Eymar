@@ -37,13 +37,13 @@ Product listings with search, categories, and filters.
 
 Companies, contractors, and skilled professionals available on the platform.
 
-![Companies and service providers](<screenshots/Service Providers.png>)
+![Companies and service providers](<screenshots/Service-Providers.png>)
 
 ### 4. Product Details
 
 A single product page with image, price, seller information, and purchase options.
 
-![Product details page](screenshots/Product_Info.png)
+![Product details page](screenshots/Product-Info.png)
 
 ### 5. Admin Dashboard
 
