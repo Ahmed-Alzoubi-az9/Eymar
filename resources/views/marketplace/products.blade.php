@@ -34,7 +34,7 @@
         @forelse ($products as $product)
             <article class="panel listing-card product-card">
                 @if ($product->image_path)
-                    <div class="product-card-media">
+                    <div class="product-card-media" style="--product-image: url('{{ \Illuminate\Support\Facades\Storage::url($product->image_path) }}')">
                         <img class="product-image" src="{{ \Illuminate\Support\Facades\Storage::url($product->image_path) }}" alt="{{ $product->name }}">
                     </div>
                 @endif

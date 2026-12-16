@@ -1456,16 +1456,31 @@ fieldset.stack-form legend {
 }
 
 .product-card-media {
+    position: relative;
     width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #f3eeef;
 }
 
+.product-card-media::before {
+    position: absolute;
+    inset: 0;
+    background-image: var(--product-image);
+    background-position: center;
+    background-size: cover;
+    content: '';
+    filter: blur(18px);
+    opacity: 0.55;
+    transform: scale(1.15);
+}
+
 .product-card-media .product-image {
+    position: relative;
     display: block;
     width: 100%;
+    height: 100%;
     max-height: none;
-    aspect-ratio: 16 / 9;
     object-fit: contain;
 }
 
