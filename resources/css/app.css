@@ -1451,6 +1451,39 @@ fieldset.stack-form legend {
     margin-block-start: auto;
 }
 
+.panel.product-card {
+    padding: 0;
+}
+
+.product-card-media {
+    width: 100%;
+    overflow: hidden;
+    background: #f3eeef;
+}
+
+.product-card-media .product-image {
+    display: block;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.product-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 24px;
+}
+
+.product-card-body p {
+    margin: 0;
+    line-height: 1.65;
+}
+
 .profile-card,
 .project-detail,
 .order-summary {
@@ -2149,6 +2182,14 @@ html[dir='rtl'] .profile-settings-nav a:hover {
 
     .panel,
     .form-card {
+        padding: 18px;
+    }
+
+    .panel.product-card {
+        padding: 0;
+    }
+
+    .product-card-body {
         padding: 18px;
     }
 
