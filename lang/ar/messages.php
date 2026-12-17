@@ -340,5 +340,8 @@ return [
     'pagination_showing' => 'عرض :first إلى :last من :total نتيجة',
     'previous_page' => 'الصفحة السابقة',
     'next_page' => 'الصفحة التالية',
+    'back_to_products' => 'العودة إلى المنتجات',
+    'specifications' => 'المواصفات',
+    'usage_and_safety' => 'الاستخدام والسلامة',
     'go_to_page' => 'الانتقال إلى الصفحة :page',
 ];

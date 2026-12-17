@@ -340,5 +340,8 @@ return [
     'pagination_showing' => 'Showing :first to :last of :total results',
     'previous_page' => 'Previous page',
     'next_page' => 'Next page',
+    'back_to_products' => 'Back to products',
+    'specifications' => 'Specifications',
+    'usage_and_safety' => 'Usage & Safety',
     'go_to_page' => 'Go to page :page',
 ];
