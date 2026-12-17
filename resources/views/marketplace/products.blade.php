@@ -39,23 +39,31 @@
                     </div>
                 @endif
                 <div class="product-card-body">
-                    <div class="product-card-meta">
+                    <p class="product-card-meta">
                         @if ($product->category)
-                            <span class="product-chip">{{ $product->category->display_name }}</span>
+                            <span class="product-card-meta-category">{{ $product->category->display_name }}</span>
+                            <span class="product-card-meta-sep" aria-hidden="true">·</span>
                         @endif
-                        <span class="product-chip product-chip-type">{{ __("messages.{$product->product_type}") }}</span>
-                    </div>
+                        <span>{{ __("messages.{$product->product_type}") }}</span>
+                    </p>
                     <h2>{{ $product->name }}</h2>
-                    <p class="product-card-price">{{ number_format((float) $product->price, 2) }} <span>{{ __('messages.currency') }}</span></p>
-                    <p class="product-card-seller">{{ $product->seller->business_name ?: $product->seller->name }}</p>
-                    <div class="product-card-badges">
+                    <div class="product-card-pricing">
+                        <p class="product-card-price">{{ number_format((float) $product->price, 2) }} <span>{{ __('messages.currency') }}</span></p>
                         @if ($product->is_rentable)
-                            <span class="product-badge product-badge-rent">{{ __('messages.rent') }}: {{ number_format((float) $product->rental_rate_per_day, 2) }} {{ __('messages.currency') }} / {{ __('messages.day') }}</span>
+                            <p class="product-card-rent">{{ __('messages.rent') }}: {{ number_format((float) $product->rental_rate_per_day, 2) }} {{ __('messages.currency') }} / {{ __('messages.day') }}</p>
                         @endif
-                        <span class="product-badge {{ $product->stock <= 0 ? 'product-badge-out' : 'product-badge-in' }}">{{ __('messages.stock') }}: {{ $product->stock <= 0 ? __('messages.unavailable') : $product->stock }}</span>
                     </div>
-                    <p class="product-card-description">{{ \Illuminate\Support\Str::limit($product->description, 130) }}</p>
-                    <a class="button button-outline product-card-action" href="{{ route('products.show', $product) }}">{{ __('messages.view_product') }}</a>
+                    <p class="product-card-stock {{ $product->stock <= 0 ? 'is-out' : 'is-in' }}">
+                        <span class="product-card-stock-dot" aria-hidden="true"></span>
+                        @if ($product->stock > 0)
+                            {{ __('messages.available') }} · {{ $product->stock }}
+                        @else
+                            {{ __('messages.unavailable') }}
+                        @endif
+                    </p>
+                    <p class="product-card-seller">{{ __('messages.seller') }}: <span>{{ $product->seller->business_name ?: $product->seller->name }}</span></p>
+                    <div class="product-card-divider" aria-hidden="true"></div>
+                    <a class="button button-dark product-card-action" href="{{ route('products.show', $product) }}">{{ __('messages.view_product') }}</a>
                 </div>
             </article>
         @empty
