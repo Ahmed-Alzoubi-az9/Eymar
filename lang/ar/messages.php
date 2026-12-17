@@ -336,4 +336,9 @@ return [
     'send' => 'إرسال',
     'messages_realtime_note' => 'لحظي: تُفحص هذه المحادثة كل 3 ثوانٍ.',
     'message_sent' => 'تم إرسال الرسالة.',
+    'pagination_navigation' => 'التنقل بين الصفحات',
+    'pagination_showing' => 'عرض :first إلى :last من :total نتيجة',
+    'previous_page' => 'الصفحة السابقة',
+    'next_page' => 'الصفحة التالية',
+    'go_to_page' => 'الانتقال إلى الصفحة :page',
 ];

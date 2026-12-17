@@ -1590,6 +1590,136 @@ fieldset.stack-form legend {
     margin-block-start: auto;
 }
 
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-block-start: 28px;
+    padding-block-start: 22px;
+    border-block-start: 1px solid var(--line);
+}
+
+.pagination-summary {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pagination-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding-inline: 12px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+a.pagination-btn:hover {
+    color: var(--burgundy-700, #7c2233);
+    background: #f9ebef;
+    border-color: var(--burgundy-700, #7c2233);
+    transform: translateY(-1px);
+}
+
+.pagination-btn:focus-visible {
+    outline: 3px solid rgb(124 34 51 / 22%);
+    outline-offset: 2px;
+}
+
+.pagination-btn.is-active {
+    color: var(--white);
+    background: var(--burgundy-700, #7c2233);
+    border-color: var(--burgundy-700, #7c2233);
+    box-shadow: 0 6px 16px rgb(124 34 51 / 22%);
+    cursor: default;
+}
+
+.pagination-btn.is-disabled {
+    color: #a6a6ad;
+    background: #faf7f7;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.pagination-arrow {
+    width: 40px;
+    padding-inline: 0;
+}
+
+.pagination-arrow svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 40px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+html[dir='rtl'] .pagination-arrow svg {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 520px) {
+    .pagination {
+        align-items: flex-start;
+        gap: 12px;
+        margin-block-start: 20px;
+        padding-block-start: 18px;
+    }
+
+    .pagination-summary {
+        width: 100%;
+    }
+
+    .pagination-links {
+        gap: 5px;
+        margin-inline-start: 0;
+    }
+
+    .pagination-btn {
+        min-width: 36px;
+        height: 36px;
+        padding-inline: 10px;
+        font-size: 12px;
+    }
+
+    .pagination-arrow {
+        width: 36px;
+        padding-inline: 0;
+    }
+
+    .pagination-ellipsis {
+        min-width: 20px;
+        height: 36px;
+    }
+}
+
 .profile-card,
 .project-detail,
 .order-summary {

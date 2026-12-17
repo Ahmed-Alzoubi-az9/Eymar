@@ -336,4 +336,9 @@ return [
     'send' => 'Send',
     'messages_realtime_note' => 'Real-time: this thread checks for new messages every 3 seconds.',
     'message_sent' => 'Message sent.',
+    'pagination_navigation' => 'Pagination',
+    'pagination_showing' => 'Showing :first to :last of :total results',
+    'previous_page' => 'Previous page',
+    'next_page' => 'Next page',
+    'go_to_page' => 'Go to page :page',
 ];
